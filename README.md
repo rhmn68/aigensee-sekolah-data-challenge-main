@@ -50,12 +50,19 @@ Lalu buka URL yang muncul di terminal, biasanya:
 ### Jangan buka `dist/index.html` dengan drag-and-drop ke browser
 Membuka file lewat protokol `file://` akan gagal (CORS / asset tidak termuat). Selalu sajikan `dist/` lewat HTTP, misalnya `npm run preview`, atau deploy ke hosting web.
 
+Perlu versi yang bisa dibuka dengan klik dua kali `index.html` tanpa server? Jalankan `npm run build:offline`; hasilnya ada di `dist-offline/`. Lihat bagian 2b di [docs/DEPLOY_SERVER_INTERNAL.md](docs/DEPLOY_SERVER_INTERNAL.md).
+
 ## Script Lain
 
 | Perintah | Keterangan |
 | --- | --- |
 | `npm run lint` | Cek TypeScript tanpa emit |
-| `npm run clean` | Hapus folder `dist/` |
+| `npm run build:offline` | Build versi klik langsung (tanpa server) ke `dist-offline/` |
+| `npm run clean` | Hapus folder `dist/` dan `dist-offline/` |
+
+## Deploy ke Server Internal
+
+Lihat [docs/DEPLOY_SERVER_INTERNAL.md](docs/DEPLOY_SERVER_INTERNAL.md) untuk panduan build, unggah, konfigurasi Nginx/Apache/IIS, update, dan rollback.
 
 ## Deploy GitHub Pages
 
