@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:offline": "vite build --config vite.config.offline.ts",
     "preview": "vite preview",
-    "clean": "rimraf dist",
+    "clean": "rimraf dist dist-offline",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

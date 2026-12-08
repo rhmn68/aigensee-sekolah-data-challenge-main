@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Video Tutorial</title>
+    <!--
+      Halaman perantara untuk versi offline (index.html dibuka dari file://).
+      YouTube menolak embed dari halaman tanpa alamat web (Error 153). Versi offline
+      memuat halaman ini dari situs online, sehingga YouTube menerima alamat situs ini
+      sebagai Referer dan video bisa diputar.
+    -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      iframe { display: block; border: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/nelHJw2GCnY?rel=0"
+      title="Video tutorial cara bermain Grafik Kehadiran Siswa"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </body>
+</html>

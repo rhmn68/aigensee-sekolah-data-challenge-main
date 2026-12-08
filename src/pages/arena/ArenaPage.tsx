@@ -12,6 +12,20 @@ import { playSynthesizerNote } from '@/src/utils/audio';
 import logoPusbuk from '@/assets/logo-jenama.webp';
 import gameplayBg from '@/assets/bg-arena.webp';
 
+const TUTORIAL_VIDEO_EMBED = 'https://www.youtube-nocookie.com/embed/nelHJw2GCnY?rel=0';
+
+// YouTube menolak embed dari halaman file:// (Error 153) karena tidak ada alamat situs
+// untuk Referer. Saat index.html dibuka langsung dari disk, video dimuat lewat halaman
+// perantara public/video-embed.html yang di-hosting online.
+const TUTORIAL_VIDEO_RELAY =
+  import.meta.env.VITE_VIDEO_EMBED_URL ||
+  'https://rhmn68.github.io/aigensee-sekolah-data-challenge-main/video-embed.html';
+
+const TUTORIAL_VIDEO_SRC =
+  typeof window !== 'undefined' && window.location.protocol === 'file:'
+    ? TUTORIAL_VIDEO_RELAY
+    : TUTORIAL_VIDEO_EMBED;
+
 interface ArenaPageProps {
   currentStage: GameStage;
   activeLevel: GameLevel;
@@ -342,7 +356,7 @@ export const ArenaPage: React.FC<ArenaPageProps> = ({
                 <div className="aspect-video w-full overflow-hidden rounded-xl border-2 border-black bg-black">
                   <iframe
                     className="w-full h-full"
-                    src="https://www.youtube-nocookie.com/embed/nelHJw2GCnY?rel=0"
+                    src={TUTORIAL_VIDEO_SRC}
                     title="Video tutorial cara bermain Grafik Kehadiran Siswa"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
