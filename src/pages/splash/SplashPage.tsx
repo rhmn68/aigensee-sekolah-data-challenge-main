@@ -4,6 +4,7 @@ import { Play } from 'lucide-react';
 import { playSynthesizerNote } from '@/src/utils/audio';
 import { useAudio } from '@/src/hooks/useAudio';
 import { AudioToggle } from '@/src/components/AudioToggle';
+import { CloseSimulationButton } from '@/src/components/CloseSimulationButton';
 import logoPusbuk from '@/assets/logo-jenama.webp';
 import studentSplashBg from '@/assets/bg-absensiswa.webp';
 
@@ -38,9 +39,10 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onStartGame }) => {
         <img id="splash-logo-image" src={logoPusbuk} alt="Logo Pusbuk" className="h-7 sm:h-10 md:h-14 lg:h-16 2xl:h-28 w-auto object-contain drop-shadow-[0_8px_16px_rgba(56,69,91,0.55)]" />
       </div>
 
-      {/* Button Mute/Unmute Pojok Kanan Atas */}
-      <div id="splash-audio-container" className="absolute top-4 right-4 md:top-6 md:right-6 2xl:top-8 2xl:right-8 z-50">
+      {/* Button Mute/Unmute dan Tutup Simulasi Pojok Kanan Atas */}
+      <div id="splash-audio-container" className="absolute top-4 right-4 md:top-6 md:right-6 2xl:top-8 2xl:right-8 z-50 flex items-center gap-2 md:gap-3 2xl:gap-4">
         <AudioToggle isMuted={isMuted} onToggle={toggle} />
+        <CloseSimulationButton />
       </div>
 
       {/* Card di Sisi Kanan: Judul dan Tombol saja (over empty space) */}
